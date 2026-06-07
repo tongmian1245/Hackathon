@@ -1,0 +1,28 @@
+[
+  {
+    "name": "coverage_first_single",
+    "strategy_family": "coverage_first_greedy",
+    "builder_type": "template_plus_params"
+  },
+  {
+    "name": "willingness_backup2",
+    "strategy_family": "willingness_aware_assignment",
+    "builder_type": "template_plus_params"
+  },
+  {
+    "name": "bundle_expected",
+    "strategy_family": "bundle_aware_strategy",
+    "builder_type": "module_composition"
+  },
+  {
+    "name": "score_aware_repair",
+    "strategy_family": "score_aware_greedy",
+    "builder_type": "template_plus_params"
+  },
+  {
+    "name": "portfolio_adaptive",
+    "strategy_family": "portfolio_solver",
+    "builder_type": "portfolio"
+  }
+]
+

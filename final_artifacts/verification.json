@@ -1,0 +1,170 @@
+{
+  "audit_summary": {
+    "avg_covered_orders": 35.0,
+    "avg_expected_accepted_orders": 30.66244884093747,
+    "avg_runtime_sec": 8.062583187499968,
+    "avg_score": 831.07807825,
+    "case_count": 8,
+    "p95_runtime_sec": 9.514958600000682,
+    "per_scenario": {
+      "bundle_dense": {
+        "avg_covered_orders": 38.0,
+        "avg_expected_accepted_orders": 35.269102299999986,
+        "avg_runtime_sec": 9.049129300001368,
+        "avg_score": 820.7429999999998,
+        "case_count": 1,
+        "valid_all": true
+      },
+      "high_score_noise": {
+        "avg_covered_orders": 40.0,
+        "avg_expected_accepted_orders": 38.368210602341996,
+        "avg_runtime_sec": 9.514958600000682,
+        "avg_score": 898.373402,
+        "case_count": 1,
+        "valid_all": true
+      },
+      "large_stress": {
+        "avg_covered_orders": 40.0,
+        "avg_expected_accepted_orders": 38.672775080272,
+        "avg_runtime_sec": 8.080992600000172,
+        "avg_score": 1080.2759999999998,
+        "case_count": 1,
+        "valid_all": true
+      },
+      "low_willingness": {
+        "avg_covered_orders": 32.0,
+        "avg_expected_accepted_orders": 20.221551942350004,
+        "avg_runtime_sec": 9.068432799998845,
+        "avg_score": 890.5360000000001,
+        "case_count": 1,
+        "valid_all": true
+      },
+      "online_high_noise_proxy": {
+        "avg_covered_orders": 30.0,
+        "avg_expected_accepted_orders": 28.98913103213577,
+        "avg_runtime_sec": 9.128873499998008,
+        "avg_score": 665.5336110000002,
+        "case_count": 1,
+        "valid_all": true
+      },
+      "online_medium_proxy": {
+        "avg_covered_orders": 30.0,
+        "avg_expected_accepted_orders": 28.687419770400005,
+        "avg_runtime_sec": 8.293660600000294,
+        "avg_score": 785.6026130000002,
+        "case_count": 1,
+        "valid_all": true
+      },
+      "online_scarce_proxy": {
+        "avg_covered_orders": 40.0,
+        "avg_expected_accepted_orders": 30.565199999999997,
+        "avg_runtime_sec": 9.364310199998727,
+        "avg_score": 873.4009999999998,
+        "case_count": 1,
+        "valid_all": true
+      },
+      "rider_scarce": {
+        "avg_covered_orders": 30.0,
+        "avg_expected_accepted_orders": 24.5262,
+        "avg_runtime_sec": 2.000307900001644,
+        "avg_score": 634.1590000000001,
+        "case_count": 1,
+        "valid_all": true
+      }
+    },
+    "valid_all": true,
+    "valid_cases": 8,
+    "worst_scenario": "rider_scarce"
+  },
+  "checks": {
+    "audit_valid_all": true,
+    "runtime_under_hard_limit": true,
+    "safety_compiled": true,
+    "safety_entrypoint_ok": true,
+    "safety_no_dangerous_api": true,
+    "solution_exists": true,
+    "submission_exists": true,
+    "submission_only_solution_py": true
+  },
+  "errors": [],
+  "final_solution": {
+    "bytes": 82052,
+    "exists": true,
+    "mtime": 1780829229.6306825,
+    "path": "autoresearch_bootstrap\\runs\\template_remix_001\\final\\solution.py",
+    "sha256": "E5A14BD3BFB1FCDA35A7D09C94584E36D628F7E66E6C0ACB8FD19AB173E9D478"
+  },
+  "final_submission": {
+    "bytes": 17500,
+    "exists": true,
+    "mtime": 1780829616.1861784,
+    "path": "autoresearch_bootstrap\\runs\\template_remix_001\\final\\submission.zip",
+    "sha256": "D6E66C0D30CD62C159FD79B6D1F94F53ECA92EB5897C34F4FB380147C2FFC374"
+  },
+  "safety": {
+    "compiled": true,
+    "dangerous_api": false,
+    "entrypoint_ok": true,
+    "errors": []
+  },
+  "selection": {
+    "candidate_id": "incumbent_0001",
+    "metadata": {
+      "builder_type": "teacher_remix",
+      "candidate_hash": "E5A14BD3BFB1FCDA35A7D09C94584E36D628F7E66E6C0ACB8FD19AB173E9D478",
+      "candidate_id": "round_0001_remix_teacher_v216_v177_anchor_fast_guard_4cccfb47",
+      "change_summary": "Generate a new solver by applying the fast_guard whitelist remix to historical template teacher_v216_v177_anchor.",
+      "generation_reason": "Use the historical solver as a structural template, but produce a new auditable candidate through exact parameter and branch-threshold transformations.",
+      "parent_incumbent_id": "baseline_0000",
+      "plan_path": "autoresearch_bootstrap\\runs\\template_remix_001\\rounds\\round_0001\\plans\\plan_00_remix_teacher_v216_v177_anchor_fast_guard.json",
+      "qwen_used": false,
+      "strategy_family": "remix_teacher_v216_v177_anchor_fast_guard",
+      "teacher_evidence_level": "aggregate_online_anchor",
+      "teacher_evidence_note": "User-reported best observed v177/v216 aggregate average; no full 10-row table.",
+      "teacher_id": "teacher_v216_v177_anchor",
+      "teacher_lessons": [
+        "Start from the v177 pure-algorithm trunk instead of weak greedy templates.",
+        "Use case-shape gates before expensive local search.",
+        "Treat high-noise and scarce-courier rows as separate branches."
+      ],
+      "teacher_online_average": 705.79,
+      "teacher_pure_algorithm": true,
+      "teacher_remix": true,
+      "teacher_remix_name": "remix_teacher_v216_v177_anchor_fast_guard",
+      "teacher_remix_source_hash": "B71F38131892A14F984EF4EEDAB43219D9D7F0179900DA4F338AEC2EBFAEA4ED",
+      "teacher_remix_transformations": [
+        {
+          "anchor": "portfolio_deadline",
+          "new": "portfolio_deadline = max(deadline, start_time + (9.55 if task_count == 40 else 9.20))",
+          "old": "portfolio_deadline = max(deadline, start_time + (9.72 if task_count == 40 else 9.35))"
+        },
+        {
+          "anchor": "time_limit_default",
+          "new": "\treturn 7.35\n",
+          "old": "\treturn 7.0\n"
+        }
+      ],
+      "teacher_risk": "Aggregate-only signal may include online variance; keep v125 as confirmed backup.",
+      "teacher_source_path": "E:\\MyProject\\Hackathon\\experiments\\candidates\\solver_v216_restore_v177_online_anchor.py",
+      "teacher_source_relpath": "experiments/candidates/solver_v216_restore_v177_online_anchor.py",
+      "teacher_submit_role": "primary_anchor"
+    },
+    "online_guard": {
+      "eligible_teacher_count": 2,
+      "enabled": true,
+      "max_covered": 35.0,
+      "reason": "selected valid teacher anchor with historical online evidence",
+      "teacher_evidence_level": "aggregate_online_anchor",
+      "teacher_id": "teacher_v216_v177_anchor",
+      "teacher_online_average": 705.79,
+      "teacher_online_guard": true,
+      "teacher_online_max_average": 720.0,
+      "teacher_submit_role": "primary_anchor"
+    },
+    "selection_rule": "audit ObjectiveComparator over incumbent history, archived strategies, and teacher anchors; teacher online guard before expected floor guard"
+  },
+  "status": "ok",
+  "submission_names": [
+    "solution.py"
+  ]
+}

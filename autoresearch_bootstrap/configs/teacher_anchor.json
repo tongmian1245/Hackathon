@@ -1,0 +1,39 @@
+{
+  "run": {
+    "name": "teacher_anchor",
+    "seed": 301,
+    "max_rounds": 3,
+    "max_candidates_per_round": 6,
+    "workspace": "autoresearch_bootstrap/runs"
+  },
+  "case_factory": {
+    "smoke_cases": 3,
+    "validation_cases": 7,
+    "audit_cases": 5,
+    "holdout_seed": 9301
+  },
+  "objective": {
+    "teacher_online_max_average": 720.0,
+    "runtime_hard_limit_sec": 10.0,
+    "runtime_soft_limit_sec": 8.5
+  },
+  "planner": {
+    "mode": "rule",
+    "plateau_threshold": 20,
+    "max_attempts_per_family": 8,
+    "qwen_enabled": false,
+    "repeat_teacher_anchors": false
+  },
+  "builder": {
+    "template_ratio": 0.35,
+    "module_ratio": 0.2,
+    "qwen_ratio": 0.1,
+    "allow_full_rewrite": false
+  },
+  "portfolio": {
+    "enabled": true,
+    "hard_deadline_sec": 9.5,
+    "soft_deadline_sec": 8.5,
+    "output_reserve_sec": 0.3
+  }
+}

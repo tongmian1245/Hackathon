@@ -1,0 +1,33 @@
+{
+  "run": {
+    "name": "extra10",
+    "seed": 301,
+    "max_rounds": 10,
+    "max_candidates_per_round": 8,
+    "workspace": "autoresearch_bootstrap/runs"
+  },
+  "case_factory": {
+    "smoke_cases": 3,
+    "validation_cases": 7,
+    "audit_cases": 5,
+    "holdout_seed": 9301
+  },
+  "planner": {
+    "mode": "hybrid",
+    "plateau_threshold": 4,
+    "max_attempts_per_family": 8,
+    "qwen_enabled": true
+  },
+  "builder": {
+    "template_ratio": 0.65,
+    "module_ratio": 0.25,
+    "qwen_ratio": 0.1,
+    "allow_full_rewrite": false
+  },
+  "portfolio": {
+    "enabled": true,
+    "hard_deadline_sec": 9.5,
+    "soft_deadline_sec": 8.5,
+    "output_reserve_sec": 0.3
+  }
+}

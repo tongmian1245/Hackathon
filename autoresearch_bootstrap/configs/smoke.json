@@ -1,0 +1,24 @@
+{
+  "run": {
+    "name": "smoke",
+    "seed": 301,
+    "max_rounds": 2,
+    "max_candidates_per_round": 3,
+    "workspace": "autoresearch_bootstrap/runs"
+  },
+  "case_factory": {
+    "smoke_cases": 3,
+    "validation_cases": 4,
+    "audit_cases": 3,
+    "holdout_seed": 9301
+  },
+  "planner": {
+    "mode": "rule",
+    "qwen_enabled": false
+  },
+  "qwen": {
+    "timeout_sec": 30,
+    "max_retries": 0
+  }
+}
+

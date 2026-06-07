@@ -1,0 +1,210 @@
+{
+  "cases": [
+    {
+      "bundles": 20,
+      "case_id": "rider_scarce_holdout_01",
+      "covered_orders": 30,
+      "error": null,
+      "errors": [],
+      "expected_accepted_orders": 24.5262,
+      "offers": 20,
+      "runtime_sec": 2.000307900001644,
+      "scenario": "rider_scarce",
+      "score": 634.1590000000001,
+      "timeout": false,
+      "total_tasks": 30,
+      "valid": true
+    },
+    {
+      "bundles": 32,
+      "case_id": "low_willingness_holdout_01",
+      "covered_orders": 32,
+      "error": null,
+      "errors": [],
+      "expected_accepted_orders": 20.221551942350004,
+      "offers": 52,
+      "runtime_sec": 9.068432799998845,
+      "scenario": "low_willingness",
+      "score": 890.5360000000001,
+      "timeout": false,
+      "total_tasks": 32,
+      "valid": true
+    },
+    {
+      "bundles": 38,
+      "case_id": "bundle_dense_holdout_01",
+      "covered_orders": 38,
+      "error": null,
+      "errors": [],
+      "expected_accepted_orders": 35.269102299999986,
+      "offers": 55,
+      "runtime_sec": 9.049129300001368,
+      "scenario": "bundle_dense",
+      "score": 820.7429999999998,
+      "timeout": false,
+      "total_tasks": 38,
+      "valid": true
+    },
+    {
+      "bundles": 38,
+      "case_id": "high_score_noise_holdout_01",
+      "covered_orders": 40,
+      "error": null,
+      "errors": [],
+      "expected_accepted_orders": 38.368210602341996,
+      "offers": 72,
+      "runtime_sec": 9.514958600000682,
+      "scenario": "high_score_noise",
+      "score": 898.373402,
+      "timeout": false,
+      "total_tasks": 40,
+      "valid": true
+    },
+    {
+      "bundles": 40,
+      "case_id": "large_stress_holdout_01",
+      "covered_orders": 40,
+      "error": null,
+      "errors": [],
+      "expected_accepted_orders": 38.672775080272,
+      "offers": 78,
+      "runtime_sec": 8.080992600000172,
+      "scenario": "large_stress",
+      "score": 1080.2759999999998,
+      "timeout": false,
+      "total_tasks": 40,
+      "valid": true
+    },
+    {
+      "bundles": 30,
+      "case_id": "online_medium_seed202_proxy",
+      "covered_orders": 30,
+      "error": null,
+      "errors": [],
+      "expected_accepted_orders": 28.687419770400005,
+      "offers": 58,
+      "runtime_sec": 8.293660600000294,
+      "scenario": "online_medium_proxy",
+      "score": 785.6026130000002,
+      "timeout": false,
+      "total_tasks": 30,
+      "valid": true
+    },
+    {
+      "bundles": 22,
+      "case_id": "online_scarce_seed401_proxy",
+      "covered_orders": 40,
+      "error": null,
+      "errors": [],
+      "expected_accepted_orders": 30.565199999999997,
+      "offers": 22,
+      "runtime_sec": 9.364310199998727,
+      "scenario": "online_scarce_proxy",
+      "score": 873.4009999999998,
+      "timeout": false,
+      "total_tasks": 40,
+      "valid": true
+    },
+    {
+      "bundles": 30,
+      "case_id": "online_highnoise_seed601_proxy",
+      "covered_orders": 30,
+      "error": null,
+      "errors": [],
+      "expected_accepted_orders": 28.98913103213577,
+      "offers": 65,
+      "runtime_sec": 9.128873499998008,
+      "scenario": "online_high_noise_proxy",
+      "score": 665.5336110000002,
+      "timeout": false,
+      "total_tasks": 30,
+      "valid": true
+    }
+  ],
+  "solver": {
+    "bytes": 82052,
+    "exists": true,
+    "mtime": 1780829229.6306825,
+    "path": "E:\\MyProject\\Hackathon\\autoresearch_bootstrap\\runs\\template_remix_001\\final\\solution.py",
+    "sha256": "E5A14BD3BFB1FCDA35A7D09C94584E36D628F7E66E6C0ACB8FD19AB173E9D478"
+  },
+  "suite": "audit",
+  "summary": {
+    "avg_covered_orders": 35.0,
+    "avg_expected_accepted_orders": 30.66244884093747,
+    "avg_runtime_sec": 8.062583187499968,
+    "avg_score": 831.07807825,
+    "case_count": 8,
+    "p95_runtime_sec": 9.514958600000682,
+    "per_scenario": {
+      "bundle_dense": {
+        "avg_covered_orders": 38.0,
+        "avg_expected_accepted_orders": 35.269102299999986,
+        "avg_runtime_sec": 9.049129300001368,
+        "avg_score": 820.7429999999998,
+        "case_count": 1,
+        "valid_all": true
+      },
+      "high_score_noise": {
+        "avg_covered_orders": 40.0,
+        "avg_expected_accepted_orders": 38.368210602341996,
+        "avg_runtime_sec": 9.514958600000682,
+        "avg_score": 898.373402,
+        "case_count": 1,
+        "valid_all": true
+      },
+      "large_stress": {
+        "avg_covered_orders": 40.0,
+        "avg_expected_accepted_orders": 38.672775080272,
+        "avg_runtime_sec": 8.080992600000172,
+        "avg_score": 1080.2759999999998,
+        "case_count": 1,
+        "valid_all": true
+      },
+      "low_willingness": {
+        "avg_covered_orders": 32.0,
+        "avg_expected_accepted_orders": 20.221551942350004,
+        "avg_runtime_sec": 9.068432799998845,
+        "avg_score": 890.5360000000001,
+        "case_count": 1,
+        "valid_all": true
+      },
+      "online_high_noise_proxy": {
+        "avg_covered_orders": 30.0,
+        "avg_expected_accepted_orders": 28.98913103213577,
+        "avg_runtime_sec": 9.128873499998008,
+        "avg_score": 665.5336110000002,
+        "case_count": 1,
+        "valid_all": true
+      },
+      "online_medium_proxy": {
+        "avg_covered_orders": 30.0,
+        "avg_expected_accepted_orders": 28.687419770400005,
+        "avg_runtime_sec": 8.293660600000294,
+        "avg_score": 785.6026130000002,
+        "case_count": 1,
+        "valid_all": true
+      },
+      "online_scarce_proxy": {
+        "avg_covered_orders": 40.0,
+        "avg_expected_accepted_orders": 30.565199999999997,
+        "avg_runtime_sec": 9.364310199998727,
+        "avg_score": 873.4009999999998,
+        "case_count": 1,
+        "valid_all": true
+      },
+      "rider_scarce": {
+        "avg_covered_orders": 30.0,
+        "avg_expected_accepted_orders": 24.5262,
+        "avg_runtime_sec": 2.000307900001644,
+        "avg_score": 634.1590000000001,
+        "case_count": 1,
+        "valid_all": true
+      }
+    },
+    "valid_all": true,
+    "valid_cases": 8,
+    "worst_scenario": "rider_scarce"
+  },
+  "valid_all": true
+}
