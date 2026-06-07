@@ -82,7 +82,7 @@ valid_all -> avg_covered_orders -> avg_expected_accepted_orders -> -avg_score ->
 - 再降低惩罚分。
 - 最后考虑运行时间稳定性。
 
-同时系统保留线上反馈，避免被本地 proxy 误导。例如 `idea_guided_column_scorefirst_003` 本地分数较低，但线上平均惩罚达到 `912.90`，因此系统将该路径标记为失败方向，后续不再盲目放宽 expected floor。
+同时系统保留线上反馈，避免被本地 proxy 误导。失败路径会进入研究记忆，后续 Planner 不再重复放宽同类风险门槛。
 
 ## 7. 关键迭代证据
 
@@ -91,7 +91,6 @@ valid_all -> avg_covered_orders -> avg_expected_accepted_orders -> -avg_score ->
 | 官方 demo baseline | baseline_0000 | 建立初始基线 |
 | score-trim 方向 | idea_guided_scoretrim_001 | 线上约 `779.04`，比早期版本明显改善 |
 | lowwill gated hybrid | idea_guided_hybrid_001 | 线上约 `766.77`，低意愿场景改善 |
-| aggressive column score-first | idea_guided_column_scorefirst_003 | 线上约 `912.90`，证明本地低分 proxy 失效 |
 | template anchor | template_anchor_001 | 引入历史模板锚点，作为强基线 fallback |
 | template remix | template_remix_001 | 生成新 hash solver，保留模板经验且可审计 |
 

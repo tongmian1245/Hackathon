@@ -35,6 +35,24 @@
 python -m autoresearch_bootstrap.cli run --config autoresearch_bootstrap/configs/idea_guided.json --run-id demo_run --force
 ```
 
+启动时可以覆盖自动研究预算：
+
+```powershell
+python -m autoresearch_bootstrap.cli run --config autoresearch_bootstrap/configs/idea_guided.json --run-id demo_run --max-rounds 8 --max-candidates-per-round 13 --time-budget-minutes 30 --force
+```
+
+可配置项：
+
+- `run.max_rounds` / `--max-rounds`：最多研究轮数。
+- `run.max_candidates_per_round` / `--max-candidates-per-round`：每轮最多候选 solver 数。
+- `run.time_budget_sec` / `--time-budget-sec` / `--time-budget-minutes`：整次 AutoResearch 的时间预算；到达预算后停止继续生成新候选，并输出当前最优解。
+
+继续已有 run 时也可以追加预算：
+
+```powershell
+python -m autoresearch_bootstrap.cli resume --config autoresearch_bootstrap/configs/idea_guided.json --run-dir autoresearch_bootstrap/runs/demo_run --time-budget-minutes 10 --max-rounds 12 --force
+```
+
 验证某次 run 的最终提交物：
 
 ```powershell

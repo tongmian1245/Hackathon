@@ -4,7 +4,8 @@
     "seed": 301,
     "max_rounds": 6,
     "max_candidates_per_round": 5,
-    "workspace": "autoresearch_bootstrap/runs"
+    "workspace": "autoresearch_bootstrap/runs",
+    "time_budget_sec": 0
   },
   "case_factory": {
     "smoke_cases": 3,
@@ -25,4 +26,3 @@
     "allow_full_rewrite": false
   }
 }
-

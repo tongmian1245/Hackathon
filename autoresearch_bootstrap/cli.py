@@ -100,6 +100,7 @@ def command_init(args):
 
 def command_run(args):
     cfg = load_config(args.config)
+    _apply_cli_overrides(cfg, args)
     run_dir = args.run_dir or _run_dir(cfg, args.run_id)
     make_lock(run_dir, force=args.force)
     try:
@@ -116,6 +117,7 @@ def command_run(args):
 
 def command_resume(args):
     cfg = load_config(args.config)
+    _apply_cli_overrides(cfg, args)
     if not args.run_dir:
         raise RuntimeError("resume requires --run-dir")
     make_lock(args.run_dir, force=args.force)
@@ -133,7 +135,20 @@ def _research_loop(cfg, run_dir, state):
     incumbent_solver, incumbent_eval = _current_incumbent(run_dir, state)
     start_round = int(state.get("rounds_completed", 0))
     max_rounds = int(cfg["run"].get("max_rounds", 0))
+    loop_start = time.time()
+    time_budget_sec = float(cfg["run"].get("time_budget_sec", 0.0) or 0.0)
+    deadline_at = loop_start + time_budget_sec if time_budget_sec > 0.0 else None
+    state["active_run_config"] = {
+        "max_rounds": max_rounds,
+        "max_candidates_per_round": int(cfg["run"].get("max_candidates_per_round", 0)),
+        "time_budget_sec": time_budget_sec,
+        "started_at": loop_start,
+    }
     for index in range(start_round, max_rounds):
+        if _time_budget_exhausted(deadline_at):
+            state["stop_reason"] = "time_budget_exhausted_before_round"
+            log_event(run_dir, "time_budget_exhausted", "stopped before next research round", round_index=index + 1)
+            break
         round_id = "round_%04d" % (index + 1)
         round_dir = os.path.join(run_dir, "rounds", round_id)
         os.makedirs(round_dir, exist_ok=True)
@@ -145,7 +160,13 @@ def _research_loop(cfg, run_dir, state):
             log_event(run_dir, "planner_empty", "no plans available", round_id=round_id)
             break
         promoted_this_round = False
+        stopped_by_budget = False
         for plan_index, plan in enumerate(plans):
+            if _time_budget_exhausted(deadline_at):
+                stopped_by_budget = True
+                state["stop_reason"] = "time_budget_exhausted_before_plan"
+                log_event(run_dir, "time_budget_exhausted", "stopped before next plan", round_id=round_id, plan_index=plan_index)
+                break
             plan["round_id"] = round_id
             plan["budget"]["plan_index"] = plan_index
             plan_dir = os.path.join(round_dir, "plans")
@@ -157,6 +178,11 @@ def _research_loop(cfg, run_dir, state):
                 write_json(os.path.join(round_dir, "plan.json"), plan)
             candidates = build_candidates(plan, round_dir, ROOT)
             for candidate in candidates:
+                if _time_budget_exhausted(deadline_at):
+                    stopped_by_budget = True
+                    state["stop_reason"] = "time_budget_exhausted_before_candidate"
+                    log_event(run_dir, "time_budget_exhausted", "stopped before next candidate", round_id=round_id, candidate_id=candidate.get("candidate_id"))
+                    break
                 eval_dir = os.path.join(round_dir, "evaluation", candidate["candidate_id"])
                 smoke = evaluate_solver(candidate["solver_path"], run_dir, "smoke", cfg["objective"], output_dir=eval_dir)
                 if not smoke["summary"].get("valid_all"):
@@ -187,11 +213,37 @@ def _research_loop(cfg, run_dir, state):
                     state["current_incumbent_id"] = incumbent_id
                     state["current_incumbent_solver"] = os.path.relpath(incumbent_solver, ROOT)
                     state["current_incumbent_evaluation"] = os.path.relpath(os.path.join(run_dir, "incumbents", incumbent_id, "evaluation.json"), ROOT)
+            if stopped_by_budget:
+                break
         state["rounds_completed"] = index + 1
         memory["rounds_completed"] = index + 1
         save_memory(run_dir, memory)
         write_json(os.path.join(run_dir, "state.json"), state)
         write_json(os.path.join(round_dir, "round_status.json"), {"round_id": round_id, "status": "completed", "promoted": promoted_this_round, "time": time.time(), "qwen_status": qwen_status})
+        if stopped_by_budget:
+            break
+    state["active_run_config"]["elapsed_sec"] = time.time() - loop_start
+    write_json(os.path.join(run_dir, "state.json"), state)
+
+
+def _time_budget_exhausted(deadline_at):
+    return deadline_at is not None and time.time() >= deadline_at
+
+
+def _apply_cli_overrides(cfg, args):
+    run_cfg = cfg.setdefault("run", {})
+    max_rounds = getattr(args, "max_rounds", None)
+    if max_rounds is not None:
+        run_cfg["max_rounds"] = int(max_rounds)
+    max_candidates = getattr(args, "max_candidates_per_round", None)
+    if max_candidates is not None:
+        run_cfg["max_candidates_per_round"] = int(max_candidates)
+    time_budget_sec = getattr(args, "time_budget_sec", None)
+    time_budget_minutes = getattr(args, "time_budget_minutes", None)
+    if time_budget_minutes is not None:
+        run_cfg["time_budget_sec"] = float(time_budget_minutes) * 60.0
+    elif time_budget_sec is not None:
+        run_cfg["time_budget_sec"] = float(time_budget_sec)
 
 
 def _current_incumbent(run_dir, state):
@@ -780,6 +832,11 @@ def build_parser():
         p.add_argument("--run-id", default="")
         p.add_argument("--force", action="store_true")
         p.add_argument("--promote-root", action="store_true")
+        if name in ("run", "resume"):
+            p.add_argument("--max-rounds", type=int, default=None, help="override run.max_rounds for this AutoResearch invocation")
+            p.add_argument("--max-candidates-per-round", type=int, default=None, help="override run.max_candidates_per_round for this invocation")
+            p.add_argument("--time-budget-sec", type=float, default=None, help="stop research after this many seconds and finalize current best")
+            p.add_argument("--time-budget-minutes", type=float, default=None, help="stop research after this many minutes and finalize current best")
         if name in ("eval", "audit"):
             p.add_argument("--solver", required=True)
             p.add_argument("--suite", default="validation")

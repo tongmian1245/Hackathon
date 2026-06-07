@@ -14,6 +14,8 @@ Common commands:
 python -m autoresearch_bootstrap.cli run --config autoresearch_bootstrap/configs/smoke.json
 python -m autoresearch_bootstrap.cli run --config autoresearch_bootstrap/configs/standard.json
 python -m autoresearch_bootstrap.cli run --config autoresearch_bootstrap/configs/idea_guided.json --run-id idea_guided_submit --force
+python -m autoresearch_bootstrap.cli run --config autoresearch_bootstrap/configs/idea_guided.json --run-id idea_guided_submit --max-rounds 8 --max-candidates-per-round 13 --time-budget-minutes 30 --force
+python -m autoresearch_bootstrap.cli resume --config autoresearch_bootstrap/configs/idea_guided.json --run-dir autoresearch_bootstrap/runs/idea_guided_submit --time-budget-minutes 10 --max-rounds 12 --force
 python -m autoresearch_bootstrap.cli verify-final --config autoresearch_bootstrap/configs/idea_guided.json --run-dir autoresearch_bootstrap/runs/idea_guided_submit
 python -m autoresearch_bootstrap.cli run --config autoresearch_bootstrap/configs/teacher_anchor.json --run-id teacher_anchor_submit --force
 python -m autoresearch_bootstrap.cli verify-final --config autoresearch_bootstrap/configs/teacher_anchor.json --run-dir autoresearch_bootstrap/runs/teacher_anchor_submit
@@ -25,6 +27,11 @@ The `idea_guided` config is the default autonomous research story: historical
 strong solvers are used only as strategy cards and benchmark references. The
 candidate code is generated through the normal template/portfolio builders, so
 the report can show a gradual improvement curve from the official demo.
+Research budget can be controlled either in config (`run.max_rounds`,
+`run.max_candidates_per_round`, `run.time_budget_sec`) or through the matching
+CLI overrides shown above. When the time budget is exhausted, the loop stops
+before starting the next round/plan/candidate and finalizes the current best
+solver.
 
 Current recommended autonomous run:
 
